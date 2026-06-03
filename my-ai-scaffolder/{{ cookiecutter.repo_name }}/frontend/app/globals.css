@@ -1,0 +1,131 @@
+:root {
+  --background: #f5f7f4;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: #ffffff;
+  --text: #162116;
+  --muted: #556255;
+  --line: rgba(22, 33, 22, 0.1);
+  --accent: #2f7d55;
+  --accent-strong: #1d5d3d;
+  --success: #215c3d;
+  --danger: #8b3631;
+  --shadow: 0 24px 80px rgba(43, 71, 49, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(47, 125, 85, 0.15), transparent 28%),
+    radial-gradient(circle at right 18%, rgba(123, 155, 97, 0.16), transparent 20%),
+    linear-gradient(180deg, #f7faf6 0%, #edf3ea 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+}
+
+.hero {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent-strong);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  line-height: 0.96;
+}
+
+.intro {
+  max-width: 640px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 24px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+.status-card {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+}
+
+.pill.ok {
+  color: var(--success);
+}
+
+.pill.error {
+  color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.empty-state {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 22px;
+  padding: 20px;
+}

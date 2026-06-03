@@ -1,0 +1,10 @@
+{
+  "project_name": "AI Scaffold App",
+  "repo_name": "ai-scaffold-app",
+  "project_description": "Reusable full-stack AI application scaffold with a minimal health-check baseline.",
+  "backend_port": "8000",
+  "frontend_port": "3000",
+  "author_name": "Your Name",
+  "python_version": "3.12",
+  "node_version": "20"
+}
