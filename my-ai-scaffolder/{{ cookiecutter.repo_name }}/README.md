@@ -14,6 +14,12 @@ This project contains:
 - lightweight architecture guidance
 - Cursor rules
 
+## Runtime Requirements
+
+- Backend: Python `3.12+`
+- Frontend: Node `{{ cookiecutter.node_version }}`
+- Docker and Docker Compose
+
 Backend and frontend use separate Dockerfiles because they run on different runtimes:
 
 - backend: Python / FastAPI

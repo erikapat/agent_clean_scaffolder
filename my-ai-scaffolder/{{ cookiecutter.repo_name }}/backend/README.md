@@ -2,6 +2,8 @@
 
 This backend uses FastAPI with `src/` as the application root.
 
+It requires Python `3.12+`.
+
 - `src/internal/http/`: inbound HTTP adapters
 - `src/internal/channels/`: reserved for future non-HTTP inbound adapters
 - `src/abilities/`: reserved for abilities and use cases

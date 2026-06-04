@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:{{ cookiecutter.node_version }}-alpine
 
 WORKDIR /app
 

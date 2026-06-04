@@ -45,6 +45,7 @@ The scaffold includes `cookiecutter.json` for common project metadata:
 - Python installed locally
 - Docker and Docker Compose available
 - Cookiecutter installed
+- For the generated backend, Python `3.12+` is required
 
 Install Cookiecutter if needed:
 
