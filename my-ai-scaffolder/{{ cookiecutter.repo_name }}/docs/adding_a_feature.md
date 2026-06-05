@@ -12,16 +12,15 @@ Example:
 
 If the ability needs feature-specific request or response shapes, place them inside that ability folder.
 
-Shared cross-ability models should live in `backend/src/cognition/`.
+Shared cross-ability concepts and models should live in `backend/src/cognition/`.
 
 Do not move shared concepts into routers or framework-specific modules just because the first caller happens to be HTTP.
 
-## Add Ports and Interfaces
+## Add Stable Contracts
 
-Ports and interfaces should be placed:
+Stable application-facing contracts should be placed in `backend/src/cognition/` when they are shared across capabilities.
 
-- in `backend/src/cognition/` when they are shared
-- in the ability folder when they are specific to a single ability
+Memory-related contracts can live under `backend/src/cognition/memory/`.
 
 If a future tool such as LangGraph is needed, define the contract first and add the implementation later behind that contract.
 
@@ -33,7 +32,9 @@ Examples:
 
 - HTTP adapters in `backend/src/internal/http/`
 - future channel adapters in `backend/src/internal/channels/`
-- repositories, gateways, or orchestrators behind ports
+- concrete repositories in `backend/src/internal/repositories/`
+- external service gateways in `backend/src/internal/gateways.py`
+- future runtime wiring in `backend/src/internal/agent.py`
 
 Keep those implementations replaceable. External tools should support the architecture, not redefine it.
 

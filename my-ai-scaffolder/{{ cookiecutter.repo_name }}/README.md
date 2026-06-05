@@ -71,10 +71,13 @@ Expected response:
 
 ## Architecture at a Glance
 
-- `backend/src/cognition` contains shared concepts, models, ports, and errors
+- `backend/src/cognition` contains shared concepts, memory contracts, models, and exceptions
 - `backend/src/abilities` is reserved for capabilities and use cases
 - `backend/src/internal` contains infrastructure and adapters
 - `backend/src/internal/http` contains HTTP inbound adapters
+- `backend/src/internal/repositories` is reserved for concrete repository and memory implementations
+- `backend/src/internal/gateways.py` is reserved for external service gateways
+- `backend/src/internal/agent.py` is reserved for future agent runtime wiring
 - HTTP is only one inbound adapter; future channels could include Slack, WhatsApp, CLI, or others
 
 ## Before Adding Features

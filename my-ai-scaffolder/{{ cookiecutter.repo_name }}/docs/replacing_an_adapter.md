@@ -26,9 +26,11 @@ You might begin with a simple mock adapter today and later replace it with:
 - a workflow engine adapter
 - a vendor SDK adapter
 
-The replacement should happen behind ports and adapters, not by rewriting the ability boundary.
+The replacement should happen behind stable cognition-level contracts and adapters, not by rewriting the ability boundary.
 
 That same rule applies to repositories, gateways, and integrations in `backend/src/internal/`.
+
+In this scaffold, stable contracts live in `backend/src/cognition/`, while concrete implementations live in `backend/src/internal/`.
 
 ## Rule of Thumb
 

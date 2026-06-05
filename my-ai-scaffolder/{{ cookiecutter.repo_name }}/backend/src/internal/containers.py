@@ -1,3 +1,5 @@
+"""Dependency wiring for runtime implementations."""
+
 from src.settings import Settings, get_settings
 
 

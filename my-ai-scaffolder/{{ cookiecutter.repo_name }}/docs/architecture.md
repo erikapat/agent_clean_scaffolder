@@ -57,12 +57,15 @@ Those channels would also be inbound adapters.
 
 `backend/src/cognition/` contains shared concepts that should remain independent from frameworks:
 
+- concepts
 - models
-- ports
-- errors
-- domain-level contracts shared across abilities
+- memory-related contracts
+- exceptions
+- other stable application-facing contracts
 
 These are the pieces you want to keep stable as adapters change.
+
+`cognition/` must not import from `internal/`.
 
 ## Role of `abilities/`
 
@@ -85,6 +88,14 @@ Each ability should represent what the application does, not how a framework or 
 
 This is where concrete implementations live.
 
+In this scaffold:
+
+- `backend/src/internal/http/` contains HTTP inbound adapters
+- `backend/src/internal/channels/` is reserved for future non-HTTP inbound adapters
+- `backend/src/internal/repositories/` is reserved for concrete repository or memory implementations
+- `backend/src/internal/gateways.py` is reserved for external service clients or gateways
+- `backend/src/internal/agent.py` is reserved for future agent runtime wiring
+
 ## Why `docs/` and `.cursor/rules/` Are First-Class
 
 The scaffold does not treat architecture guidance as optional documentation.
@@ -102,7 +113,7 @@ If FastAPI, Slack, WhatsApp, LangGraph, or any future tool becomes the architect
 
 This scaffold avoids that by treating external tools as adapters around stable application boundaries.
 
-If LangGraph is introduced later, it should appear as an adapter behind a port rather than as a new center of the backend structure.
+If LangGraph is introduced later, it should appear as an adapter behind a stable cognition-level contract rather than as a new center of the backend structure.
 
 ## Docker as a Stable Project Entry Point
 

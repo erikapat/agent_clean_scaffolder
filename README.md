@@ -1,45 +1,45 @@
 # agent_clean_scaffolder
 
-Repositorio para construir `my-ai-scaffolder`, un scaffolder reusable de aplicaciones AI full-stack.
+Repository for building `my-ai-scaffolder`, a reusable full-stack AI application scaffolder.
 
-## Contenido
+## Contents
 
-El scaffolder vive en:
+The scaffolder lives in:
 
 ```text
 my-ai-scaffolder/
 ```
 
-Ahí están:
+It contains:
 
 - `cookiecutter.json`
-- el `README.md` del scaffolder
-- la plantilla `{{ cookiecutter.repo_name }}/` del proyecto generado
+- the scaffolder `README.md`
+- the generated project template at `{{ cookiecutter.repo_name }}/`
 
-## Uso rápido
+## Quick Start
 
-Instala Cookiecutter si hace falta:
+Install Cookiecutter if needed:
 
 ```bash
 pip install cookiecutter
 ```
 
-Genera un proyecto desde el scaffolder:
+Generate a project from the scaffolder:
 
 ```bash
 cookiecutter ./my-ai-scaffolder
 ```
 
-Luego entra al proyecto generado y levántalo:
+Then enter the generated project and start it:
 
 ```bash
-cd <repo_name_generado>
+cd <generated_repo_name>
 docker compose up --build
 ```
 
-## Nota
+## Note
 
-La documentación principal del scaffolder está en:
+The main scaffolder documentation is in:
 
 ```text
 my-ai-scaffolder/README.md
