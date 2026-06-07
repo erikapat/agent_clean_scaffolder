@@ -31,27 +31,27 @@ The scaffold keeps those concerns separate so future tooling does not dictate th
 
 This helps keep imports predictable and makes the backend layout easier to extend over time.
 
-## Why HTTP Lives Under `internal/http/`
+## Why the Health Endpoint Lives in `main.py` for Now
 
-HTTP is an implementation detail of how the backend is triggered today. It is not the application itself.
+This scaffold follows the stricter backend template shape and does not create early HTTP or channel adapter folders yet.
 
-By placing FastAPI routers under `backend/src/internal/http/`, the scaffold makes it clear that HTTP is an inbound adapter rather than the core architecture.
+For the baseline milestone, the health endpoint lives directly in `backend/src/main.py` to keep the generated project minimal while still runnable.
 
-Routers should only translate HTTP requests into calls into application capabilities. Business logic should not live in routers.
+When richer capabilities are added later, inbound adapter structure can be introduced in the same style as the reference template.
 
-## Why HTTP Is an Inbound Adapter
+## How Entry Channels Fit Later
 
-The frontend currently calls the backend through HTTP, but that is only one entrypoint.
+The frontend currently reaches the backend through HTTP, but this baseline scaffold does not create explicit HTTP or channel folders yet.
 
-Later, the same application abilities could be triggered by:
+As the scaffold evolves toward richer abilities, additional inbound structures could be introduced for:
 
+- HTTP
 - Slack
 - WhatsApp
 - CLI
-- scheduled jobs
-- background workers
+- webhooks
 
-Those channels would also be inbound adapters.
+Those should be added later only when the ability structure needs them.
 
 ## Role of `cognition/`
 
@@ -73,6 +73,12 @@ These are the pieces you want to keep stable as adapters change.
 
 Each ability should represent what the application does, not how a framework or vendor happens to execute it.
 
+Ability-specific structure can be added later following the reference pattern:
+
+- `abilities/<ability_name>/capabilities.py` or `abilities/<ability_name>/percepts.py`
+- `abilities/<ability_name>/cognition/`
+- `abilities/<ability_name>/internal/`
+
 ## Role of `internal/`
 
 `backend/src/internal/` holds operational and framework-facing pieces such as:
@@ -90,11 +96,11 @@ This is where concrete implementations live.
 
 In this scaffold:
 
-- `backend/src/internal/http/` contains HTTP inbound adapters
-- `backend/src/internal/channels/` is reserved for future non-HTTP inbound adapters
 - `backend/src/internal/repositories/` is reserved for concrete repository or memory implementations
 - `backend/src/internal/gateways.py` is reserved for external service clients or gateways
 - `backend/src/internal/agent.py` is reserved for future agent runtime wiring
+
+No `internal/http/` or `internal/channels/` folders are created yet in this stricter baseline template.
 
 ## Why `docs/` and `.cursor/rules/` Are First-Class
 

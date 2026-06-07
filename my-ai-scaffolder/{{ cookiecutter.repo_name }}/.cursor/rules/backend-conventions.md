@@ -2,9 +2,9 @@
 
 - Use clear Python type hints.
 - Keep imports simple and avoid circular dependencies.
-- Keep router modules thin and free of business logic.
 - Do not create `backend/app/`; use `backend/src/`.
-- Keep HTTP routers under `backend/src/internal/http/`.
+- Do not create `backend/src/internal/http/` or `backend/src/internal/channels/` in the baseline scaffold.
+- Keep the health endpoint directly in `backend/src/main.py` for now.
 - Keep application capabilities under `backend/src/abilities/`.
 - Do not create generic `ports.py` files.
 - Keep shared concepts, memory contracts, models, and exceptions under `backend/src/cognition/`.

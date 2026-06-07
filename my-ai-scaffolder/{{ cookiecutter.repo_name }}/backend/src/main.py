@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.internal.http.health_router import router as health_router
+from src.cognition.models import HealthStatus
 from src.settings import get_settings
 
 
@@ -21,4 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(health_router)
+
+@app.get("/health", response_model=HealthStatus, tags=["health"])
+def healthcheck() -> HealthStatus:
+    return HealthStatus(status="ok")

@@ -74,11 +74,11 @@ Expected response:
 - `backend/src/cognition` contains shared concepts, memory contracts, models, and exceptions
 - `backend/src/abilities` is reserved for capabilities and use cases
 - `backend/src/internal` contains infrastructure and adapters
-- `backend/src/internal/http` contains HTTP inbound adapters
 - `backend/src/internal/repositories` is reserved for concrete repository and memory implementations
 - `backend/src/internal/gateways.py` is reserved for external service gateways
 - `backend/src/internal/agent.py` is reserved for future agent runtime wiring
-- HTTP is only one inbound adapter; future channels could include Slack, WhatsApp, CLI, or others
+- The health endpoint currently lives in `backend/src/main.py` to keep the baseline scaffold minimal
+- Ability-specific structure can be added later under `abilities/<ability_name>/` with `capabilities.py` or `percepts.py`, plus nested `cognition/` and `internal/`
 
 ## Before Adding Features
 

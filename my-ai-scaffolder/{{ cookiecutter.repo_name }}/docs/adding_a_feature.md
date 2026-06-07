@@ -30,21 +30,18 @@ Concrete adapters should live under `backend/src/internal/` or an ability-scoped
 
 Examples:
 
-- HTTP adapters in `backend/src/internal/http/`
-- future channel adapters in `backend/src/internal/channels/`
 - concrete repositories in `backend/src/internal/repositories/`
 - external service gateways in `backend/src/internal/gateways.py`
 - future runtime wiring in `backend/src/internal/agent.py`
 
 Keep those implementations replaceable. External tools should support the architecture, not redefine it.
 
-## Add HTTP or Other Channel Adapters
+## Add Ability-Specific Structure Later
 
-When exposing a new ability:
+When the scaffold grows beyond the health-check baseline, add structure under:
 
-- add an HTTP router under `backend/src/internal/http/` if it should be callable over HTTP
-- add a channel adapter under `backend/src/internal/channels/` if it should be callable from Slack, CLI, or another channel
+- `backend/src/abilities/<ability_name>/capabilities.py` or `percepts.py`
+- `backend/src/abilities/<ability_name>/cognition/`
+- `backend/src/abilities/<ability_name>/internal/`
 
-Keep those adapters thin. They should translate transport concerns into calls to the ability boundary.
-
-Do not place business rules in routers or channel handlers.
+Add transport-specific or runtime-specific layers only when an actual ability requires them.

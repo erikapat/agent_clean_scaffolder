@@ -4,17 +4,18 @@
 
 This scaffold is designed so adapters can change without forcing the rest of the application to change with them.
 
-## Inbound Adapter Example
+## Current Baseline
 
-Today, HTTP is the active inbound adapter under `backend/src/internal/http/`.
+Today, the scaffold keeps the health endpoint directly in `backend/src/main.py` instead of creating explicit adapter folders too early.
 
-Later, you could add:
+Later, when real abilities exist, you could introduce entry-specific structures such as:
 
-- `backend/src/internal/channels/slack/`
-- `backend/src/internal/channels/whatsapp/`
-- `backend/src/internal/channels/cli/`
+- HTTP-facing modules
+- Slack-facing modules
+- WhatsApp-facing modules
+- CLI-facing modules
 
-Those adapters would trigger the same abilities without making FastAPI the center of the architecture.
+Those entrypoints should trigger the same abilities without making any one framework the center of the architecture.
 
 The key idea is that the application capability stays stable while the entry channel changes.
 
